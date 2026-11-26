@@ -25,7 +25,7 @@ const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const MIN_PASSWORD = 8;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
-const PUBLIC_HOST_SUFFIXES = [".tiktok.bazar.in.ua", ".insta.bazar.in.ua"];
+const PUBLIC_HOST_SUFFIXES = [".tiktok.bazar.in.ua", ".insta.bazar.in.ua", ".minishop.stream"];
 
 const RESERVED_SLUGS = new Set([
   "www", "api", "admin", "owner", "mail", "ftp", "ns1", "ns2", "app",
