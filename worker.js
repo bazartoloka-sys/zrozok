@@ -25,12 +25,14 @@ const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const MIN_PASSWORD = 8;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
+const SERVICE_HOSTS = new Set(["panel.minishop.stream"]);
+
 const PUBLIC_HOST_SUFFIXES = [".tiktok.bazar.in.ua", ".insta.bazar.in.ua", ".minishop.stream"];
 
 const RESERVED_SLUGS = new Set([
   "www", "api", "admin", "owner", "mail", "ftp", "ns1", "ns2", "app",
   "static", "assets", "test", "null", "undefined", "photos", "activate",
-  "cabinet", "support", "help", "zrozok", "torg", "bazar", "magistral"
+  "cabinet", "support", "help", "zrozok", "torg", "bazar", "magistral", "panel"
 ]);
 
 const HOMOGLYPHS = {
@@ -732,7 +734,7 @@ export default {
 
     let publicSlug = null;
     for (const suffix of PUBLIC_HOST_SUFFIXES) {
-      if (host.endsWith(suffix)) {
+      if (!SERVICE_HOSTS.has(host) && host.endsWith(suffix)) {
         publicSlug = host.slice(0, host.length - suffix.length);
         break;
       }
