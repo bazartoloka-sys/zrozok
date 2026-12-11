@@ -521,8 +521,7 @@ function renderAdminForm(data, sellerId, saved, error, slugWarning) {
   const linksBlock = data.slug ? `
     <div style="margin:10px 0 0;padding:10px 12px;border:2px dashed var(--ink);border-radius:12px;font-size:12px;">
       <p style="margin:0 0 4px;color:var(--graphite);">Ваша вітрина:</p>
-      <a href="https://${esc(data.slug)}.tiktok.bazar.in.ua/" target="_blank" style="display:block;word-break:break-all;">${esc(data.slug)}.tiktok.bazar.in.ua</a>
-      <a href="https://${esc(data.slug)}.insta.bazar.in.ua/" target="_blank" style="display:block;word-break:break-all;">${esc(data.slug)}.insta.bazar.in.ua</a>
+      <a href="https://${esc(data.slug)}.minishop.stream/" target="_blank" style="display:block;word-break:break-all;">${esc(data.slug)}.minishop.stream</a>
     </div>` : "";
 
   const legal = data.legal || {};
