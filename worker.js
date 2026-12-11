@@ -362,7 +362,9 @@ ${HEAD}
     </div>
 
     <div class="calls">
-      <div class="call-grid">
+      ${/^[A-HJ-NP-Z2-9]{8}$/.test(String(data.widgetCode || ''))
+        ? `<script src="https://messenger.golosnik.com.ua/w.js" data-w="${data.widgetCode}" async></script>`
+        : `<div class="call-grid">
         <button type="button" class="call-btn call-audio">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A2D33" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 2.5a11 11 0 0 0 5 5L16 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
           <span>Аудіо</span>
@@ -376,7 +378,7 @@ ${HEAD}
           <span>Чат</span>
         </button>
       </div>
-      <p class="call-caption">через Голосник · дзвінок у браузері, без номера</p>
+      <p class="call-caption">через Голосник · дзвінок у браузері, без номера</p>`}
     </div>
 
     ${kutochokHtml}
@@ -550,6 +552,11 @@ function renderAdminForm(data, sellerId, saved, error, slugWarning) {
       <label style="${LABEL}">
         Адреса вітрини (слаг)
         <input type="text" name="slug" value="${esc(data.slug)}" placeholder="moy-magazyn" style="${FIELD}">
+      </label>
+      <label style="${LABEL}">
+        Віджет дзвінків Голосника
+        <input type="text" name="widget_code" value="${esc(data.widgetCode || "")}" placeholder="напр. MUL6K8QN" autocomplete="off" style="${FIELD}">
+        <span style="display:block;font-size:11px;color:var(--graphite);margin-top:4px;">Вставте код або весь рядок зі сторінки «Мої віджети» в Голоснику. Порожньо — звичайні кнопки.</span>
       </label>
       <div style="${LABEL}">
         Тариф: <strong>${data.tier === "Pro" ? "Pro (до 10 товарів)" : "Free (4 товари)"}</strong>
@@ -979,6 +986,12 @@ export default {
         products,
         avatar,
         slug: finalSlug,
+        widgetCode: (() => {
+          const raw = (form.get("widget_code") || "").toString();
+          const m = raw.match(/data-w=["']?([A-Za-z0-9]{8})/) || raw.trim().match(/^([A-Za-z0-9]{8})$/);
+          const c = m ? m[1].toUpperCase() : "";
+          return /^[A-HJ-NP-Z2-9]{8}$/.test(c) ? c : "";
+        })(),
         legal
       });
 
