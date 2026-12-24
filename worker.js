@@ -35,6 +35,9 @@ const RESERVED_SLUGS = new Set([
   "cabinet", "support", "help", "zrozok", "torg", "bazar", "magistral", "panel"
 ]);
 
+// Зразки для показу клієнтам: <слаг>.minishop.stream → статична сторінка з /demo/
+const DEMO_PAGES = new Map([["delamark", "/demo/delamark/"]]);
+
 const HOMOGLYPHS = {
   A: "А", B: "В", C: "С", E: "Е", H: "Н", I: "І", K: "К",
   M: "М", O: "О", P: "Р", T: "Т", X: "Х", Y: "У"
@@ -75,7 +78,7 @@ function slugify(raw) {
 }
 
 function isValidSlug(s) {
-  return /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(s) && !RESERVED_SLUGS.has(s);
+  return /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(s) && !RESERVED_SLUGS.has(s) && !DEMO_PAGES.has(s);
 }
 
 function hexToBytes(hex) {
@@ -741,6 +744,12 @@ export default {
     }
 
     if (publicSlug !== null) {
+      if (path === "/" && host.endsWith(".minishop.stream") && DEMO_PAGES.has(publicSlug)) {
+        const page = await env.ASSETS.fetch(new Request(new URL(DEMO_PAGES.get(publicSlug), url), request));
+        const demo = new Response(page.body, page);
+        demo.headers.set("X-Robots-Tag", "noindex, nofollow");
+        return demo;
+      }
       if (path === "/") {
         const sellerId = publicSlug ? await env.ZROZOK_STORE.get(`slug:${publicSlug}`) : null;
         if (!sellerId) return html(renderNotFoundStore(), 404);
